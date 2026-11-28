@@ -1,0 +1,483 @@
+{
+  "info": {
+    "name": "EnterpriseX ERP",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:44180/api/v1"
+    },
+    {
+      "key": "demoPassword",
+      "value": ""
+    },
+    {
+      "key": "id",
+      "value": ""
+    },
+    {
+      "key": "item",
+      "value": ""
+    },
+    {
+      "key": "warehouse",
+      "value": ""
+    },
+    {
+      "key": "vendor",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "POST /auth/login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"finance@enterprisex.test\",\n  \"password\": \"{{demoPassword}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /auth/refresh",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/refresh",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "POST /auth/logout",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/logout",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "GET /me",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/me"
+      }
+    },
+    {
+      "name": "GET /catalog",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/catalog"
+      }
+    },
+    {
+      "name": "POST /vendors",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/vendors",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Example Vendor\",\n  \"email\": \"orders@sample.example\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /vendors/mock-import",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/vendors/mock-import",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"partner\": \"paperworks\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /purchases",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/purchases"
+      }
+    },
+    {
+      "name": "POST /purchases",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/purchases",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"warehouseId\": \"{{warehouse}}\",\n  \"vendorId\": \"{{vendor}}\",\n  \"itemId\": \"{{item}}\",\n  \"qty\": 20,\n  \"unitCents\": 1500\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /purchases/{id}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/purchases/{{id}}"
+      }
+    },
+    {
+      "name": "POST /purchases/{id}/submit",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/purchases/{{id}}/submit",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "POST /purchases/{id}/approve",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/purchases/{{id}}/approve",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "POST /purchases/{id}/receive",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/purchases/{{id}}/receive",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "POST /purchases/{id}/reverse",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/purchases/{{id}}/reverse",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "POST /purchases/{id}/invoice",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/purchases/{{id}}/invoice",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reference\": \"DEMO-AP-01\",\n  \"subtotalCents\": 30000,\n  \"taxBps\": 500\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /purchases/{id}/documents",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/purchases/{{id}}/documents"
+      }
+    },
+    {
+      "name": "POST /purchases/{id}/documents",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/purchases/{{id}}/documents",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"filename\": \"sample.txt\",\n  \"contents\": \"VGVzdA==\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /documents/{id}/download",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/documents/{{id}}/download"
+      }
+    },
+    {
+      "name": "GET /sales",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/sales"
+      }
+    },
+    {
+      "name": "POST /sales",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/sales",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"warehouseId\": \"{{warehouse}}\",\n  \"itemId\": \"{{item}}\",\n  \"customer\": \"Example Customer\",\n  \"qty\": 4,\n  \"unitCents\": 2500\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /sales/{id}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/sales/{{id}}"
+      }
+    },
+    {
+      "name": "POST /sales/{id}/ship",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/sales/{{id}}/ship",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "POST /sales/{id}/invoice",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/sales/{{id}}/invoice",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reference\": \"DEMO-AR-01\",\n  \"subtotalCents\": 10000,\n  \"taxBps\": 500\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /invoices",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/invoices"
+      }
+    },
+    {
+      "name": "POST /invoices/{id}/pay",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/invoices/{{id}}/pay",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reference\": \"DEMO-SETTLEMENT\",\n  \"amountCents\": 31500\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /stock",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/stock"
+      }
+    },
+    {
+      "name": "GET /movements",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/movements"
+      }
+    },
+    {
+      "name": "GET /ledger",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/ledger"
+      }
+    },
+    {
+      "name": "GET /ledger/export",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/ledger/export"
+      }
+    },
+    {
+      "name": "GET /journals",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/journals"
+      }
+    },
+    {
+      "name": "POST /journal/preview",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/journal/preview",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"csvText\": \"account,debit,credit\\n1200,200,0\\n2100,0,200\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /periods",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/periods"
+      }
+    },
+    {
+      "name": "POST /periods",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/periods",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"period\": \"2026-11-01\",\n  \"closed\": false\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /report",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/report"
+      }
+    },
+    {
+      "name": "GET /audit",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/audit"
+      }
+    },
+    {
+      "name": "GET /notices",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/notices"
+      }
+    },
+    {
+      "name": "POST /notices/{id}/retry",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/notices/{{id}}/retry",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1673 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "EnterpriseX ERP",
+    "version": "1.0.0",
+    "description": "Review the architecture guide for workflow transitions and journal accounts."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:44180/api/v1"
+    }
+  ],
+  "security": [
+    {
+      "session": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "erp_access"
+      }
+    }
+  },
+  "paths": {
+    "/auth/login": {
+      "post": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "email": "finance@enterprisex.test",
+                "password": "{{demoPassword}}"
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {}
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {}
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/me": {
+      "get": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        }
+      }
+    },
+    "/catalog": {
+      "get": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        }
+      }
+    },
+    "/vendors": {
+      "post": {
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "name": "Example Vendor",
+                "email": "orders@sample.example"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/vendors/mock-import": {
+      "post": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "partner": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "partner": "paperworks"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/purchases": {
+      "get": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        }
+      },
+      "post": {
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "warehouseId": {
+                    "type": "string"
+                  },
+                  "vendorId": {
+                    "type": "string"
+                  },
+                  "itemId": {
+                    "type": "string"
+                  },
+                  "qty": {
+                    "type": "integer"
+                  },
+                  "unitCents": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "warehouseId": "{{warehouse}}",
+                "vendorId": "{{vendor}}",
+                "itemId": "{{item}}",
+                "qty": 20,
+                "unitCents": 1500
+              }
+            }
+          }
+        }
+      }
+    },
+    "/purchases/{id}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        }
+      }
+    },
+    "/purchases/{id}/submit": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {}
+            }
+          }
+        }
+      }
+    },
+    "/purchases/{id}/approve": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {}
+            }
+          }
+        }
+      }
+    },
+    "/purchases/{id}/receive": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {}
+            }
+          }
+        }
+      }
+    },
+    "/purchases/{id}/reverse": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {}
+            }
+          }
+        }
+      }
+    },
+    "/purchases/{id}/invoice": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reference": {
+                    "type": "string"
+                  },
+                  "subtotalCents": {
+                    "type": "integer"
+                  },
+                  "taxBps": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "reference": "DEMO-AP-01",
+                "subtotalCents": 30000,
+                "taxBps": 500
+              }
+            }
+          }
+        }
+      }
+    },
+    "/purchases/{id}/documents": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        }
+      },
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "filename": {
+                    "type": "string"
+                  },
+                  "contents": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "filename": "sample.txt",
+                "contents": "VGVzdA=="
+              }
+            }
+          }
+        }
+      }
+    },
+    "/documents/{id}/download": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        }
+      }
+    },
+    "/sales": {
+      "get": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        }
+      },
+      "post": {
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "warehouseId": {
+                    "type": "string"
+                  },
+                  "itemId": {
+                    "type": "string"
+                  },
+                  "customer": {
+                    "type": "string"
+                  },
+                  "qty": {
+                    "type": "integer"
+                  },
+                  "unitCents": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "warehouseId": "{{warehouse}}",
+                "itemId": "{{item}}",
+                "customer": "Example Customer",
+                "qty": 4,
+                "unitCents": 2500
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sales/{id}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        }
+      }
+    },
+    "/sales/{id}/ship": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {}
+            }
+          }
+        }
+      }
+    },
+    "/sales/{id}/invoice": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reference": {
+                    "type": "string"
+                  },
+                  "subtotalCents": {
+                    "type": "integer"
+                  },
+                  "taxBps": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "reference": "DEMO-AR-01",
+                "subtotalCents": 10000,
+                "taxBps": 500
+              }
+            }
+          }
+        }
+      }
+    },
+    "/invoices": {
+      "get": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        }
+      }
+    },
+    "/invoices/{id}/pay": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reference": {
+                    "type": "string"
+                  },
+                  "amountCents": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "reference": "DEMO-SETTLEMENT",
+                "amountCents": 31500
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stock": {
+      "get": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        }
+      }
+    },
+    "/movements": {
+      "get": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        }
+      }
+    },
+    "/ledger": {
+      "get": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        }
+      }
+    },
+    "/ledger/export": {
+      "get": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        }
+      }
+    },
+    "/journals": {
+      "get": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        }
+      }
+    },
+    "/journal/preview": {
+      "post": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "csvText": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "csvText": "account,debit,credit\n1200,200,0\n2100,0,200"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/periods": {
+      "get": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        }
+      },
+      "post": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "period": {
+                    "type": "string"
+                  },
+                  "closed": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              "example": {
+                "period": "2026-11-01",
+                "closed": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/report": {
+      "get": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        }
+      }
+    },
+    "/audit": {
+      "get": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        }
+      }
+    },
+    "/notices": {
+      "get": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        }
+      }
+    },
+    "/notices/{id}/retry": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or limit denied"
+          },
+          "404": {
+            "description": "Record unavailable"
+          },
+          "409": {
+            "description": "State or amount conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "503": {
+            "description": "Finance processing unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {}
+            }
+          }
+        }
+      }
+    }
+  }
+}

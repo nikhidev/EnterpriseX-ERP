@@ -1,0 +1,7 @@
+node_modules
+.git
+.next
+.runtime
+.env*
+output
+test-results
