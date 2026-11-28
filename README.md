@@ -6,6 +6,18 @@ EnterpriseX connects procurement, warehouse operations, sales, invoicing, and ac
 
 ![EnterpriseX executive reconciliation dashboard](docs/executive-overview.png)
 
+## What EnterpriseX does
+
+| Module | Workflow |
+| --- | --- |
+| Purchasing | Create a purchase order, submit it, and approve it within a department limit |
+| Warehouse | Receive or ship stock and inspect its weighted-average value |
+| Sales | Create customer orders and track fulfillment and invoicing |
+| Finance | Match invoices, record simulated settlements, and export a trial balance |
+| Administration | Review reconciliations and audit events, and retry failed notifications |
+
+A receipt commits its stock movement and journal together. If the accounting period is closed or finance processing fails, PostgreSQL rolls back the receipt. Repeated invoice and payment requests return the original matching posting. See the architecture guide for account mappings and reversal rules.
+
 ## Review the local application
 
 Open [EnterpriseX](http://127.0.0.1:44180/). The setup script generates the local `DEMO_PASSWORD` in `.env`. The seeded organization is **Northstar Supply**.
@@ -34,7 +46,8 @@ To demonstrate compensation, receive a separate approved purchase and reverse it
 On Windows, install Node.js 20.20+, PostgreSQL 16 command-line tools, Python 3.12 and uv. Add their commands to PATH. From PowerShell:
 
 ```powershell
-Set-Location D:\EnterpriseX
+git clone https://github.com/nikhidev/EnterpriseX-ERP.git
+Set-Location .\EnterpriseX-ERP
 .\scripts\setup-local.ps1
 .\scripts\start-local.ps1
 ```
@@ -79,4 +92,4 @@ The Next.js production build, PostgreSQL integration scenario, three pytest case
 | 14 | Deployment | HTTPS overlay and backup/restore scripts. Public hosting, DNS and monitoring evidence remain. |
 | 15 | Incident simulation | Local reproduction notes for rollback, replay, compensation, valuation and mismatched invoices. Hosted incident drills remain. |
 
-Orders in this review build contain one item line. Invoices match a complete receipt or shipment, and payment recording settles the entire invoice. All records are synthetic. The application records simulated settlements and initiates no transfers. GitHub publication is held for review.
+Orders in this review build contain one item line. Invoices match a complete receipt or shipment, and payment recording settles the entire invoice. All records are synthetic. The application records simulated settlements and initiates no transfers.
