@@ -1,4 +1,5 @@
-import { randomBytes, createHash, scryptSync, timingSafeEqual } from "node:crypto";
+import { randomBytes, createHash, scrypt, scryptSync, timingSafeEqual } from "node:crypto";
+import { promisify } from "node:util";
 import { SignJWT, jwtVerify } from "jose";
 import { z } from "zod";
 import { one, pool, transaction } from "./db.mjs";
@@ -25,7 +26,31 @@ async function issue(res, account, refresh) {
   res.cookie("erp_refresh", refresh, { httpOnly: true, secure, sameSite: "strict", maxAge: 604800000, path: "/api/v1/auth" });
   res.json({ id: account.id, email: account.email, role: account.role });
 }
+const registrationEnabled = process.env.PUBLIC_SIGNUP === "true";
+const derive = promisify(scrypt);
+
 export function authRoutes(app, route, fail) {
+  app.get("/api/v1/auth/config", (_req, res) => res.json({ registrationEnabled }));
+  app.post("/api/v1/auth/register", route(async (req, res) => {
+    if (!registrationEnabled) fail(404, "Account registration is unavailable.");
+    const { email, password } = credentials.extend({ password:z.string().min(12).max(128) }).parse(req.body);
+    const normalized = email.toLowerCase();
+    if (normalized.endsWith("@enterprisex.test")) fail(409, "That email address is unavailable.");
+    const salt = randomBytes(16).toString("hex");
+    const passwordHash = salt + ":" + (await derive(password,salt,64)).toString("hex");
+    const refresh = randomBytes(32).toString("hex");
+    const account = await transaction(async db => {
+      const org = await one(db,"INSERT INTO organizations(name) VALUES ('Personal workspace') RETURNING id");
+      const branch = await one(db,"INSERT INTO branches(org_id,name) VALUES ($1,'Main branch') RETURNING id",[org.id]);
+      await db.query("INSERT INTO warehouses(org_id,branch_id,name) VALUES ($1,$2,'Main warehouse')",[org.id,branch.id]);
+      await db.query("INSERT INTO items(org_id,sku,name) VALUES ($1,'SAMPLE-01','Sample item')",[org.id]);
+      const created = await one(db,"INSERT INTO members(email,password_hash,role,org_id,branch_id,department) VALUES ($1,$2,'sales',$3,$4,'Sales') ON CONFLICT(email) DO NOTHING RETURNING id,email,role",[normalized,passwordHash,org.id,branch.id]);
+      if (!created) fail(409,"That email address is unavailable.");
+      const session = await one(db,"INSERT INTO sessions(account_id,token_hash,expires_at) VALUES ($1,$2,now()+interval '7 days') RETURNING id",[created.id,digest(refresh)]);
+      return { ...created, session_id:session.id };
+    });
+    await issue(res,account,refresh);
+  }));
   app.post("/api/v1/auth/login", route(async (req, res) => {
     const { email, password } = credentials.parse(req.body);
     const account = await one(pool, "SELECT m.* FROM members m WHERE m.email=$1", [email.toLowerCase()]);

@@ -1,8 +1,12 @@
 import {randomUUID} from "node:crypto";
 import {hashPassword} from "../api/auth.mjs";
 import {one,pool,transaction} from "../api/db.mjs";
-const password=process.env.DEMO_PASSWORD;
-if(!password||password.length<12)throw new Error("Set a local demo password.");
+const roles = ["procurement","warehouse","sales","finance","manager","admin"];
+const passwords=process.env.ACCOUNT_PASSWORDS?JSON.parse(process.env.ACCOUNT_PASSWORDS):Object.fromEntries(roles.map(role=>[role,process.env.DEMO_PASSWORD]));
+const publicSignup=process.env.PUBLIC_SIGNUP==="true";
+const minimum=publicSignup?16:12;
+if(roles.some(role=>typeof passwords[role]!=="string"||passwords[role].length<minimum||passwords[role].length>128))throw new Error("Supply a valid password for each assigned account.");
+if(publicSignup&&new Set(roles.map(role=>passwords[role])).size!==roles.length)throw new Error("Public deployments require different passwords for assigned accounts.");
 try{
  await transaction(async db=>{
   if(await one(db,"SELECT 1 FROM members WHERE email='procurement@enterprisex.test'"))return;
@@ -10,8 +14,8 @@ try{
   const branch=await one(db,"INSERT INTO branches(org_id,name) VALUES($1,'Central branch') RETURNING id",[org.id]);
   const warehouse=await one(db,"INSERT INTO warehouses(org_id,branch_id,name) VALUES($1,$2,'Central warehouse') RETURNING id",[org.id,branch.id]);
   const accounts={};
-  for(const role of ["procurement","warehouse","sales","finance","manager","admin"]){
-   const item=await one(db,"INSERT INTO members(email,password_hash,role,org_id,branch_id,department,warehouse_id,approval_limit) VALUES($1,$2,$3,$4,$5,'Operations',$6,$7) RETURNING id",[role+"@enterprisex.test",hashPassword(password),role,org.id,branch.id,role==="warehouse"?warehouse.id:null,role==="manager"?2500000:role==="admin"?1000000000:0]);
+  for(const role of roles){
+   const item=await one(db,"INSERT INTO members(email,password_hash,role,org_id,branch_id,department,warehouse_id,approval_limit) VALUES($1,$2,$3,$4,$5,'Operations',$6,$7) RETURNING id",[role+"@enterprisex.test",hashPassword(passwords[role]),role,org.id,branch.id,role==="warehouse"?warehouse.id:null,role==="manager"?2500000:role==="admin"?1000000000:0]);
    accounts[role]=item.id;
   }
   const supplier=await one(db,"INSERT INTO vendors(org_id,name,email) VALUES($1,'Atlas Supplies','orders@atlas.example') RETURNING id",[org.id]);

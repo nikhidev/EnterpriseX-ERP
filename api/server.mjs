@@ -38,7 +38,7 @@ app.use(helmet(),cookieParser(),(req,res,next)=>{
 app.get("/health",(_req,res)=>res.json({status:"ok"}));
 app.get("/ready",route(async(_req,res)=>{await pool.query("SELECT 1 FROM organizations LIMIT 1");res.json({status:"ready"});}));
 const attempts=new Map();
-app.use(root+"/auth/login",(req,res,next)=>{
+app.use([root+"/auth/login",root+"/auth/register"],(req,res,next)=>{
  const now=Date.now();for(const [ip,entry] of attempts)if(entry.until<=now)attempts.delete(ip);
  const entry=attempts.get(req.ip)??{until:now+60000,count:0};entry.count++;attempts.set(req.ip,entry);
  if(entry.count>25)return res.status(429).json({error:"Try again in one minute."});next();

@@ -39,6 +39,8 @@ function GridTable({heads,rows}:{heads:string[];rows:ReactNode[][]}){
 function Portal(){
  const query=useQueryClient();
  const [tab,setTab]=useState("Overview"),[status,setStatus]=useState(""),[busy,setBusy]=useState(false);
+ const [creating,setCreating]=useState(false);
+ const registration=useData<{registrationEnabled:boolean}>("/auth/config");
  const session=useData<User>("/me"),user=session.data;
  const catalog=useData<Cat>("/catalog",!!user);
  const report=useData<Report>("/report",!!user&&["admin","finance","manager"].includes(user.role));
@@ -51,7 +53,7 @@ function Portal(){
   }catch(error){setStatus((error as Error).message);return false;}finally{setBusy(false);}
  };
  if(session.isPending)return <main><p>Loading EnterpriseX…</p></main>;
- if(!user)return <main className="login"><div className="brand"><span className="mark">X</span>EnterpriseX</div><Panel title="Sign in">{status&&<p className="status" role="status">{status}</p>}<form onSubmit={send(action,"/auth/login",f=>({email:val(f,"email"),password:val(f,"password")}),"")}><Field name="email" label="Email address" type="email"/><Field name="password" label="Password" type="password"/><button className="primary" disabled={busy}>Sign in</button></form></Panel></main>;
+ if(!user)return <main className="login"><div className="brand"><span className="mark">X</span>EnterpriseX</div><Panel title={creating?"Create a sales workspace":"Sign in"}>{status&&<p className="status" role="status">{status}</p>}<form key={String(creating)} onSubmit={send(action,creating?"/auth/register":"/auth/login",f=>({email:val(f,"email"),password:val(f,"password")}),"")}><Field name="email" label="Email address" type="email"/><Field name="password" label="Password" type="password"/>{creating&&<p>Use a password with at least 12 characters.</p>}<button className="primary" disabled={busy}>{creating?"Create account":"Sign in"}</button>{registration.data?.registrationEnabled&&<button type="button" disabled={busy} onClick={()=>{setCreating(!creating);setStatus("");}}>{creating?"Back to sign in":"Create an account"}</button>}</form></Panel></main>;
  const options=[["Overview",["procurement","warehouse","sales","finance","manager","admin"]],["Purchasing",["procurement","warehouse","finance","manager","admin"]],["Inventory",["warehouse","finance","manager","sales","admin"]],["Sales",["sales","warehouse","finance","manager","admin"]],["Vendors",["procurement","finance","manager","admin"]],["Finance",["finance","admin"]],["Audit",["finance","manager","admin"]]] as const;
  return <div className="frame"><aside><div className="brand"><span className="mark">X</span>EnterpriseX</div><nav aria-label="Workspace">{options.filter(([,roles])=>(roles as readonly string[]).includes(user.role)).map(([title])=><button key={title} aria-current={tab===title?"page":undefined} onClick={()=>{setTab(title);setStatus("");}}>{title}</button>)}</nav><div className="profile"><strong>{user.department}</strong><p>{user.email}</p></div></aside>
  <div><header><strong>Operations workspace</strong><div className="row"><span className="badge">{user.role}</span><button className="secondary" onClick={()=>void action("/auth/logout",{},"Signed out.")} disabled={busy}>Sign out</button></div></header>
